@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TownKart | Authentication</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body style="margin:0; font-family:'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #f6f8ff 0%, #e8eeff 100%); color:#2d3436; display:flex; justify-content:center; align-items:center; min-height:100vh; padding:20px;">
+
+  <!-- Main Container -->
+  <div style="background:white; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.08); width:100%; max-width:400px; overflow:hidden; transition: transform 0.3s ease, box-shadow 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 15px 35px rgba(0,0,0,0.12)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.08)'">
+
+    <!-- Logo Header -->
+    <div style="text-align: center; padding: 25px 20px 15px; background: linear-gradient(to right, #1A73E8, #6C5CE7);">
+      <!-- Logo Container -->
+      <div style="display: inline-block; background: rgba(255, 255, 255, 0.9); padding: 12px 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 10px;">
+        <!-- Logo Image Placeholder - Replace with your actual logo.png -->
+        <div style="display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 24px; color: #1A73E8; animation: pulse 2s infinite;">
+          <i class="fas fa-store" style="margin-right: 10px; color: #1A73E8;"></i>
+          <span>TownKart</span>
+        </div>
+      </div>
+      <p style="color: white; margin: 10px 0 0; font-size: 14px; font-weight: 500; letter-spacing: 0.5px;">Premium Shopping Experience</p>
+    </div>
+
+    <!-- Toggle Header -->
+    <div style="display:flex; border-bottom:1px solid #eaeaea;">
+      <div id="login-tab" onclick="showLogin()" style="flex:1; text-align:center; padding:18px; background:#1A73E8; color:white; font-weight:600; cursor:pointer; transition:all 0.3s ease;">
+        Login
+      </div>
+      <div id="signup-tab" onclick="showSignup()" style="flex:1; text-align:center; padding:18px; background:#f6f8ff; color:#1A73E8; font-weight:600; cursor:pointer; transition:all 0.3s ease;">
+        Sign Up
+      </div>
+    </div>
+
+    <!-- Login Form -->
+    <div id="login-form" style="padding:30px; animation: fadeIn 0.5s ease;">
+      <h2 style="margin:0 0 12px 0; color:#1A73E8; text-align:center; font-weight:600;">Welcome Back</h2>
+      <p style="color:#666; margin:0 0 28px 0; text-align:center;">Sign in to continue shopping</p>
+
+      <form>
+        <div style="margin-bottom:20px;">
+          <div style="position:relative;">
+            <i class="fas fa-envelope" style="position:absolute; left:15px; top:50%; transform:translateY(-50%); color:#1A73E8; transition: color 0.3s ease; z-index:2;"></i>
+            <input type="email" placeholder="Email address" style="width:100%; padding:14px 14px 14px 45px; border:1px solid #ddd; border-radius:8px; font-size:14px; box-sizing:border-box; transition: all 0.3s ease;" onfocus="this.style.borderColor='#1A73E8'; this.parentElement.querySelector('.fas').style.color='#0d47a1'" onblur="this.style.borderColor='#ddd'; this.parentElement.querySelector('.fas').style.color='#1A73E8'">
+          </div>
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <div style="position:relative;">
+            <i class="fas fa-lock" style="position:absolute; left:15px; top:50%; transform:translateY(-50%); color:#1A73E8; transition: color 0.3s ease; z-index:2;"></i>
+            <input type="password" placeholder="Password" style="width:100%; padding:14px 14px 14px 45px; border:1px solid #ddd; border-radius:8px; font-size:14px; box-sizing:border-box; transition: all 0.3s ease;" onfocus="this.style.borderColor='#1A73E8'; this.parentElement.querySelector('.fas').style.color='#0d47a1'" onblur="this.style.borderColor='#ddd'; this.parentElement.querySelector('.fas').style.color='#1A73E8'">
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
+          <label style="display:flex; align-items:center; color:#666; font-size:14px; cursor:pointer;">
+            <input type="checkbox" style="margin-right:8px; accent-color:#1A73E8; cursor:pointer;"> Remember me
+          </label>
+          <a href="#" style="color:#1A73E8; text-decoration:none; font-size:14px; transition: color 0.3s ease;" onmouseover="this.style.color='#0d47a1'" onmouseout="this.style.color='#1A73E8'">Forgot Password?</a>
+        </div>
+
+        <button type="submit" style="width:100%; padding:14px; background:#1A73E8; color:white; border:none; border-radius:8px; font-size:16px; font-weight:600; cursor:pointer; transition:all 0.3s ease; position:relative; overflow:hidden;" onmouseover="this.style.background='#0d47a1'" onmouseout="this.style.background='#1A73E8'">
+          <span style="position:relative; z-index:1;">Login</span>
+        </button>
+      </form>
+
+      <div style="text-align:center; margin-top:30px;">
+        <div style="display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
+          <div style="flex:1; height:1px; background:#eee;"></div>
+          <p style="margin:0 15px; color:#666; font-size:14px;">Or login with</p>
+          <div style="flex:1; height:1px; background:#eee;"></div>
+        </div>
+        <div style="display:flex; justify-content:center; gap:15px; margin-top:15px;">
+          <div style="width:45px; height:45px; border-radius:50%; border:1px solid #eee; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.3s ease; background:white;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.1)'; this.style.borderColor='#DB4437'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'; this.style.borderColor='#eee'">
+            <i class="fab fa-google" style="color:#DB4437; font-size:18px;"></i>
+          </div>
+          <div style="width:45px; height:45px; border-radius:50%; border:1px solid #eee; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.3s ease; background:white;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.1)'; this.style.borderColor='#4267B2'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'; this.style.borderColor='#eee'">
+            <i class="fab fa-facebook-f" style="color:#4267B2; font-size:18px;"></i>
+          </div>
+          <div style="width:45px; height:45px; border-radius:50%; border:1px solid #eee; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.3s ease; background:white;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.1)'; this.style.borderColor='#000000'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'; this.style.borderColor='#eee'">
+            <i class="fab fa-apple" style="color:#000000; font-size:18px;"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signup-form" style="padding:30px; display:none; animation: fadeIn 0.5s ease;">
+      <h2 style="margin:0 0 12px 0; color:#1A73E8; text-align:center; font-weight:600;">Create Account</h2>
+      <p style="color:#666; margin:0 0 28px 0; text-align:center;">Join us to start shopping</p>
+
+      <form>
+        <div style="margin-bottom:18px;">
+          <div style="position:relative;">
+            <i class="fas fa-user" style="position:absolute; left:15px; top:50%; transform:translateY(-50%); color:#1A73E8; transition: color 0.3s ease; z-index:2;"></i>
+            <input type="text" placeholder="Full name" style="width:100%; padding:14px 14px 14px 45px; border:1px solid #ddd; border-radius:8px; font-size:14px; box-sizing:border-box; transition: all 0.3s ease;" onfocus="this.style.borderColor='#1A73E8'; this.parentElement.querySelector('.fas').style.color='#0d47a1'" onblur="this.style.borderColor='#ddd'; this.parentElement.querySelector('.fas').style.color='#1A73E8'">
+          </div>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <div style="position:relative;">
+            <i class="fas fa-envelope" style="position:absolute; left:15px; top:50%; transform:translateY(-50%); color:#1A73E8; transition: color 0.3s ease; z-index:2;"></i>
+            <input type="email" placeholder="Email address" style="width:100%; padding:14px 14px 14px 45px; border:1px solid #ddd; border-radius:8px; font-size:14px; box-sizing:border-box; transition: all 0.3s ease;" onfocus="this.style.borderColor='#1A73E8'; this.parentElement.querySelector('.fas').style.color='#0d47a1'" onblur="this.style.borderColor='#ddd'; this.parentElement.querySelector('.fas').style.color='#1A73E8'">
+          </div>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <div style="position:relative;">
+            <i class="fas fa-lock" style="position:absolute; left:15px; top:50%; transform:translateY(-50%); color:#1A73E8; transition: color 0.3s ease; z-index:2;"></i>
+            <input type="password" placeholder="Password" style="width:100%; padding:14px 14px 14px 45px; border:1px solid #ddd; border-radius:8px; font-size:14px; box-sizing:border-box; transition: all 0.3s ease;" onfocus="this.style.borderColor='#1A73E8'; this.parentElement.querySelector('.fas').style.color='#0d47a1'" onblur="this.style.borderColor='#ddd'; this.parentElement.querySelector('.fas').style.color='#1A73E8'">
+          </div>
+        </div>
+
+        <div style="margin-bottom:25px;">
+          <div style="position:relative;">
+            <i class="fas fa-lock" style="position:absolute; left:15px; top:50%; transform:translateY(-50%); color:#1A73E8; transition: color 0.3s ease; z-index:2;"></i>
+            <input type="password" placeholder="Confirm password" style="width:100%; padding:14px 14px 14px 45px; border:1px solid #ddd; border-radius:8px; font-size:14px; box-sizing:border-box; transition: all 0.3s ease;" onfocus="this.style.borderColor='#1A73E8'; this.parentElement.querySelector('.fas').style.color='#0d47a1'" onblur="this.style.borderColor='#ddd'; this.parentElement.querySelector('.fas').style.color='#1A73E8'">
+          </div>
+        </div>
+
+        <label style="display:flex; align-items:flex-start; margin-bottom:25px; color:#666; font-size:14px; cursor:pointer; line-height:1.4;">
+          <input type="checkbox" style="margin-right:10px; margin-top:3px; accent-color:#1A73E8; cursor:pointer; flex-shrink:0;">
+          <span>I agree to the <a href="#" style="color:#1A73E8; text-decoration:none; transition: color 0.3s ease;" onmouseover="this.style.color='#0d47a1'" onmouseout="this.style.color='#1A73E8'">Terms of Service</a> and <a href="#" style="color:#1A73E8; text-decoration:none; transition: color 0.3s ease;" onmouseover="this.style.color='#0d47a1'" onmouseout="this.style.color='#1A73E8'">Privacy Policy</a></span>
+        </label>
+
+        <button type="submit" style="width:100%; padding:14px; background:#FF6F00; color:white; border:none; border-radius:8px; font-size:16px; font-weight:600; cursor:pointer; transition:all 0.3s ease;" onmouseover="this.style.background='#E65100'" onmouseout="this.style.background='#FF6F00'">Create Account</button>
+      </form>
+
+      <div style="text-align:center; margin-top:30px;">
+        <div style="display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
+          <div style="flex:1; height:1px; background:#eee;"></div>
+          <p style="margin:0 15px; color:#666; font-size:14px;">Or sign up with</p>
+          <div style="flex:1; height:1px; background:#eee;"></div>
+        </div>
+        <div style="display:flex; justify-content:center; gap:15px; margin-top:15px;">
+          <div style="width:45px; height:45px; border-radius:50%; border:1px solid #eee; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.3s ease; background:white;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.1)'; this.style.borderColor='#DB4437'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'; this.style.borderColor='#eee'">
+            <i class="fab fa-google" style="color:#DB4437; font-size:18px;"></i>
+          </div>
+          <div style="width:45px; height:45px; border-radius:50%; border:1px solid #eee; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.3s ease; background:white;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.1)'; this.style.borderColor='#4267B2'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'; this.style.borderColor='#eee'">
+            <i class="fab fa-facebook-f" style="color:#4267B2; font-size:18px;"></i>
+          </div>
+          <div style="width:45px; height:45px; border-radius:50%; border:1px solid #eee; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.3s ease; background:white;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.1)'; this.style.borderColor='#000000'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'; this.style.borderColor='#eee'">
+            <i class="fab fa-apple" style="color:#000000; font-size:18px;"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showLogin() {
+      document.getElementById('login-form').style.display = 'block';
+      document.getElementById('signup-form').style.display = 'none';
+      document.getElementById('login-tab').style.background = '#1A73E8';
+      document.getElementById('login-tab').style.color = 'white';
+      document.getElementById('signup-tab').style.background = '#f6f8ff';
+      document.getElementById('signup-tab').style.color = '#1A73E8';
+    }
+    
+    function showSignup() {
+      document.getElementById('login-form').style.display = 'none';
+      document.getElementById('signup-form').style.display = 'block';
+      document.getElementById('signup-tab').style.background = '#1A73E8';
+      document.getElementById('signup-tab').style.color = 'white';
+      document.getElementById('login-tab').style.background = '#f6f8ff';
+      document.getElementById('login-tab').style.color = '#1A73E8';
+    }
+  </script>
+
+</body>
+</html>
